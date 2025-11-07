@@ -20,6 +20,7 @@ public class Calculadora extends javax.swing.JFrame {
         btnSubtrair = new javax.swing.JButton();
         btnMult = new javax.swing.JButton();
         btnDivis = new javax.swing.JButton();
+        btnRaiz = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Calculadora");
@@ -77,6 +78,13 @@ public class Calculadora extends javax.swing.JFrame {
             }
         });
 
+        btnRaiz.setText("Raiz Quadrada");
+        btnRaiz.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRaizActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -84,6 +92,14 @@ public class Calculadora extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnSomar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnSubtrair)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnMult)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnDivis))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblVal1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -93,15 +109,8 @@ public class Calculadora extends javax.swing.JFrame {
                         .addComponent(lblVal2)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(cxVal2, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnSomar)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnSubtrair)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnMult)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnDivis)))
-                .addContainerGap(76, Short.MAX_VALUE))
+                    .addComponent(btnRaiz))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -120,7 +129,9 @@ public class Calculadora extends javax.swing.JFrame {
                     .addComponent(btnSubtrair)
                     .addComponent(btnMult)
                     .addComponent(btnDivis))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 176, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnRaiz)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnSair)
                 .addContainerGap())
         );
@@ -140,28 +151,20 @@ public class Calculadora extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_cxVal2ActionPerformed
 
-
     public void somar() {
 
         try {
             int a = Integer.parseInt(cxVal1.getText());
             int b = Integer.parseInt(cxVal2.getText());
             int c = a + b;
-        JOptionPane.showMessageDialog(
-                null,
-                ("resultado soma.: " + c),
-                "soma",
-                1
-        );
-        } catch (NumberFormatException nfe) {
             JOptionPane.showMessageDialog(
                     null,
-                    "Os valores devem ser inteiros",
-                    "Erro de dados",
-                    JOptionPane.ERROR);
-            cxVal1.setText("");
-            cxVal2.setText("");
-            cxVal1.requestFocus();
+                    ("resultado soma de "+a+" e "+b+" é igual a: "+c),
+                    "soma",
+                    1
+            );
+        } catch (NumberFormatException nfe) {
+            erro();
         }
     }
 
@@ -171,21 +174,14 @@ public class Calculadora extends javax.swing.JFrame {
             int a = Integer.parseInt(cxVal1.getText());
             int b = Integer.parseInt(cxVal2.getText());
             int c = a - b;
-        JOptionPane.showMessageDialog(
-                null,
-                ("resultado sub.: " + c),
-                "subtrair",
-                1
-        );
-        } catch (NumberFormatException nfe) {
             JOptionPane.showMessageDialog(
                     null,
-                    "Os valores devem ser inteiros",
-                    "Erro de dados",
-                    JOptionPane.ERROR);
-            cxVal1.setText("");
-            cxVal2.setText("");
-            cxVal1.requestFocus();
+                    ("resultado subtração de "+a+" e "+b+" é igual a: "+c),
+                    "subtrair",
+                    1
+            );
+        } catch (NumberFormatException nfe) {
+            erro();
         }
     }
 
@@ -195,21 +191,14 @@ public class Calculadora extends javax.swing.JFrame {
             int a = Integer.parseInt(cxVal1.getText());
             int b = Integer.parseInt(cxVal2.getText());
             int c = a * b;
-        JOptionPane.showMessageDialog(
-                null,
-                ("resultado da mult.: " + c),
-                "mult",
-                1
-        );
-        } catch (NumberFormatException nfe) {
             JOptionPane.showMessageDialog(
                     null,
-                    "Os valores devem ser inteiros",
-                    "Erro de dados",
-                    JOptionPane.ERROR);
-            cxVal1.setText("");
-            cxVal2.setText("");
-            cxVal1.requestFocus();
+                    ("resultado multiplicação de "+a+" e "+b+" é igual a: "+c),
+                    "mult",
+                    1
+            );
+        } catch (NumberFormatException nfe) {
+            erro();
         }
 
     }
@@ -222,20 +211,42 @@ public class Calculadora extends javax.swing.JFrame {
             int c = a / b;
             JOptionPane.showMessageDialog(
                     null,
-                    ("resultado div.: " + c),
+                    ("resultado divisão de "+a+" e "+b+" é igual a: "+c),
                     "divisao",
                     1
             );
         } catch (NumberFormatException nfe) {
+            erro();
+        }
+    }
+
+    public void raiz() {
+
+        try {
+            int a = Integer.parseInt(cxVal1.getText());
+
+            double c = Math.sqrt(a);
             JOptionPane.showMessageDialog(
                     null,
-                    "Os valores devem ser inteiros",
-                    "Erro de dados",
-                    JOptionPane.ERROR);
-            cxVal1.setText("");
-            cxVal2.setText("");
-            cxVal1.requestFocus();
+                    ("resultado raíz de "+a+" é igual a: "+c),
+                    "raiz",
+                    1
+            );
+        } catch (NumberFormatException nfe) {
+            erro();
         }
+    }
+    
+    public void erro(){
+        JOptionPane.showMessageDialog(
+            null,
+            "Os valores devem ser inteiros",
+            "Erro de dados",
+            JOptionPane.ERROR_MESSAGE
+        );
+        cxVal1.setText("");
+        cxVal2.setText("");
+        cxVal1.requestFocus();
     }
 
     private void btnSomarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSomarActionPerformed
@@ -253,6 +264,10 @@ public class Calculadora extends javax.swing.JFrame {
     private void btnDivisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDivisActionPerformed
         divis();
     }//GEN-LAST:event_btnDivisActionPerformed
+
+    private void btnRaizActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRaizActionPerformed
+        raiz();
+    }//GEN-LAST:event_btnRaizActionPerformed
 
     public void sair() {
         int resp = JOptionPane.showConfirmDialog(
@@ -304,6 +319,7 @@ public class Calculadora extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDivis;
     private javax.swing.JButton btnMult;
+    private javax.swing.JButton btnRaiz;
     private javax.swing.JButton btnSair;
     private javax.swing.JButton btnSomar;
     private javax.swing.JButton btnSubtrair;
