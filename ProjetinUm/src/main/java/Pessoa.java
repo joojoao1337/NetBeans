@@ -1,4 +1,7 @@
+// José Antonio - Eng. Soft.
+
 public class Pessoa {
+    
     private int cpf;
     private String nome;
 
@@ -6,14 +9,12 @@ public class Pessoa {
         cpf = 0;
         nome = "";
     }
-    
-    private Pessoa(int cpf, String nome){
+
+    public Pessoa(int cpf, String nome) {
         this.cpf = cpf;
         this.nome = nome;
     }
 
-    
-    
     public int getCpf() {
         return cpf;
     }
@@ -29,6 +30,5 @@ public class Pessoa {
     public void setNome(String nome) {
         this.nome = nome;
     }
-    
-    
+
 }
