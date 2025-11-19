@@ -4,13 +4,21 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 //José Antonio - ADS - 2025-2
-public class CadPes extends javax.swing.JFrame {
+public class FormCadPes extends javax.swing.JFrame {
 
+    private static FormCadPes cadUnic;
     private GerPes gp = new GerPes();
     private Pessoa p1 = new Pessoa();
 
-    public CadPes() {
+    private FormCadPes() {
         initComponents();
+    }
+    
+    public static FormCadPes geraCadPes(){
+        if(cadUnic == null){
+            cadUnic = new FormCadPes();
+        }
+        return cadUnic;
     }
 
     /**
@@ -96,6 +104,11 @@ public class CadPes extends javax.swing.JFrame {
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
+            }
+        });
+        tabPes.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tabPesMouseClicked(evt);
             }
         });
         jScrollPane1.setViewportView(tabPes);
@@ -184,12 +197,37 @@ public class CadPes extends javax.swing.JFrame {
         consTabPes();
     }//GEN-LAST:event_btDelPesCpfActionPerformed
 
+    private void tabPesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabPesMouseClicked
+        selectTab();
+    }//GEN-LAST:event_tabPesMouseClicked
+
+    public void selectTab() {
+        String valLin = "";
+
+        int posLin = tabPes.getSelectedRow();
+
+        for (int col = 0; col < tabPes.getColumnCount(); col++) {
+            valLin += tabPes.getModel().getValueAt(posLin, col).toString();
+            
+            if(col+1 < tabPes.getColumnCount()){
+                valLin += " - ";
+            }
+        }
+
+        JOptionPane.showMessageDialog(
+                null,
+                "O valor da linha é: " + valLin,
+                "Captura de linha de tabela",
+                1
+        );
+    }
+
     public void consTabPes() {
         DefaultTableModel tabModel = (DefaultTableModel) tabPes.getModel();
         int posLin = 0;
         tabModel.setRowCount(posLin);
-        
-        for(Pessoa p : gp.getBdPes()){
+
+        for (Pessoa p : gp.getBdPes()) {
             tabModel.insertRow(posLin, new Object[]{p.getCpf(), p.getNome()});
             posLin++;
         }
@@ -355,20 +393,21 @@ public class CadPes extends javax.swing.JFrame {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(CadPes.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(FormCadPes.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(CadPes.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(FormCadPes.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(CadPes.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(FormCadPes.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(CadPes.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(FormCadPes.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
+        //</editor-fold>
         //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new CadPes().setVisible(true);
+                new FormCadPes().setVisible(true);
             }
         });
     }
